@@ -63,16 +63,23 @@
 ## Build From Source
 
 ```bash
-git clone [https://github.com/nuweshhh/amisync.git](https://github.com/nuweshhh/amisync.git)
+git clone https://github.com/nuweshhh/amisync.git
 cd amisync
 flutter pub get
 flutter run
+```
+
+---
+
+## Disclaimer
+
+AmiSync is an independent, unofficial student-built client and is **not affiliated with or endorsed by Amity University**.
 
 ---
 
 ## 👨‍💻 Author
 
-[**Anshuman**](https://github.com/nuweshhh) 
+[**Anshuman**](https://github.com/nuweshhh)  
 CSE Student • Open Source Enthusiast  
 
 Built with ❤️ and Flutter.
