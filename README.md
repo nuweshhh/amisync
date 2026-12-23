@@ -1,0 +1,63 @@
+<div align="center">
+  <img src="docs/screenshots/app_icon.png" alt="AmiSync Logo" width="96" />
+
+  <h1>AmiSync</h1>
+  <p><strong>A fast, offline-first Liquid Glass client for Amity University's Amizone portal.</strong></p>
+
+  <p>
+    <a href="https://github.com/nuweshhh/amisync/releases/latest">
+      <img src="https://img.shields.io/github/v/release/nuweshhh/amisync?style=for-the-badge&color=7CC0FF&label=Download%20APK" alt="Download APK" />
+    </a>
+    <img src="https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" />
+    <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
+  </p>
+</div>
+
+---
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/routine_dark.jpg" width="19%" alt="Routine Dark" />
+  <img src="docs/screenshots/courses.jpg" width="19%" alt="Courses & Attendance" />
+  <img src="docs/screenshots/tasks.jpg" width="19%" alt="Tasks & Reminders" />
+  <img src="docs/screenshots/results_light.jpg" width="19%" alt="Results Light" />
+  <img src="docs/screenshots/widgets.jpg" width="19%" alt="Home Screen Widgets" />
+</p>
+
+---
+
+## Key Features
+
+- **Liquid Glass UI** — Adaptive Dark & Light modes with 5 background presets (Midnight, Pure B/W, Violet, Emerald, Rose).
+- **Smart Daily Routine** — Fixed college periods, Lunch Break & Free Slot indicators, mini-month calendar jump, and editable custom slot timings.
+- **Attendance & Target Calculator** — Glowing attendance rings with a configurable target threshold (`75%`, `80%`, `85%`) showing exactly how many classes you need to attend.
+- **Offline Tasks & Reminders** — Track assignments, labs, and class tests offline with scheduled local push notifications.
+- **Exam Results** — Auto-discovers all semesters and caches SGPA/CGPA history and subject grades offline.
+- **3 Native Home Screen Widgets** — Daily Routine, Upcoming Deadlines, and a timeslot-aligned Weekly Table (Follow App, Dark, and Transparent themes).
+
+---
+
+## Privacy & Security
+
+- **Official Portal Login Only:** Sign-in opens `https://s.amizone.net` directly inside an embedded WebView.
+- **Zero Password Storage:** Your enrollment ID and password are never read, logged, or stored.
+- **100% On-Device:** Only your temporary session cookie and offline cache stay locally on your phone. No third-party servers.
+
+---
+
+## Installation
+
+1. Go to the [**Latest Release**](https://github.com/nuweshhh/amisync/releases/latest) page.
+2. Download **`AmiSync-v1.0.0-arm64.apk`**.
+3. Open the downloaded file on your Android device (allow *"Install from unknown sources"* if prompted).
+
+---
+
+## Build From Source
+
+```bash
+git clone [https://github.com/nuweshhh/amisync.git](https://github.com/nuweshhh/amisync.git)
+cd amisync
+flutter pub get
+flutter run

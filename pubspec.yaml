@@ -1,0 +1,36 @@
+name: amizone_client
+description: A custom client for the Amizone student portal.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_inappwebview: ^6.2.0-beta.3
+  dio: ^5.7.0
+  html: ^0.15.4
+  shared_preferences: ^2.3.3
+  home_widget: ^0.7.0
+  flutter_local_notifications: ^19.5.0
+  timezone: ^0.10.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter:
+  uses-material-design: true
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/app_icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#0c1017"
+  adaptive_icon_foreground: "assets/icon/app_icon.png"
