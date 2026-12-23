@@ -67,3 +67,12 @@ git clone [https://github.com/nuweshhh/amisync.git](https://github.com/nuweshhh/
 cd amisync
 flutter pub get
 flutter run
+
+---
+
+## 👨‍💻 Author
+
+[**Anshuman**](https://github.com/nuweshhh) 
+CSE Student • Open Source Enthusiast  
+
+Built with ❤️ and Flutter.
