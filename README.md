@@ -18,11 +18,16 @@
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/routine_dark.jpg" width="19%" alt="Routine Dark" />
-  <img src="docs/screenshots/courses.jpg" width="19%" alt="Courses & Attendance" />
-  <img src="docs/screenshots/tasks.jpg" width="19%" alt="Tasks & Reminders" />
-  <img src="docs/screenshots/results_light.jpg" width="19%" alt="Results Light" />
-  <img src="docs/screenshots/widgets.jpg" width="19%" alt="Home Screen Widgets" />
+  <img src="docs/screenshots/routine_light.png" width="23%" alt="Routine Light" />
+  <img src="docs/screenshots/routine_calendar.png" width="23%" alt="Routine Calendar" />
+  <img src="docs/screenshots/courses_attendance.png" width="23%" alt="Attendance" />
+  <img src="docs/screenshots/courses_courses.png" width="23%" alt="Courses" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/tasks.png" width="23%" alt="Tasks" />
+  <img src="docs/screenshots/tasks_menu.png" width="23%" alt="Tasks Menu" />
+  <img src="docs/screenshots/settings_1.png" width="23%" alt="Settings" />
 </p>
 
 ---
@@ -31,7 +36,7 @@
 
 - **Liquid Glass UI** — Adaptive Dark & Light modes with 5 background presets (Midnight, Pure B/W, Violet, Emerald, Rose).
 - **Smart Daily Routine** — Fixed college periods, Lunch Break & Free Slot indicators, mini-month calendar jump, and editable custom slot timings.
-- **Attendance & Target Calculator** — Glowing attendance rings with a configurable target threshold (`75%`, `80%`, `85%`) showing exactly how many classes you need to attend.
+- **Attendance & Target Calculator** — Glowing attendance rings with a configurable target threshold (`75%`, `80%`, `85%`) showing how many classes you need to attend.
 - **Offline Tasks & Reminders** — Track assignments, labs, and class tests offline with scheduled local push notifications.
 - **Exam Results** — Auto-discovers all semesters and caches SGPA/CGPA history and subject grades offline.
 - **3 Native Home Screen Widgets** — Daily Routine, Upcoming Deadlines, and a timeslot-aligned Weekly Table (Follow App, Dark, and Transparent themes).
