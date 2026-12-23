@@ -28,6 +28,7 @@
   <img src="docs/screenshots/tasks.png" width="23%" alt="Tasks" />
   <img src="docs/screenshots/tasks_menu.png" width="23%" alt="Tasks Menu" />
   <img src="docs/screenshots/settings_1.png" width="23%" alt="Settings" />
+  <img src="docs/screenshots/widget.png" width="23%" alt="Home Screen Widgets" />
 </p>
 
 ---
