@@ -13,6 +13,28 @@ class WidgetService {
   static const deadlinesProvider = '$_pkg.DeadlinesWidgetProvider';
   static const weeklyProvider = '$_pkg.WeeklyRoutineWidgetProvider';
 
+  /// Checks if the user's Android launcher supports 1-tap widget pinning.
+  static Future<bool> isPinSupported() async {
+    try {
+      return await HomeWidget.isRequestPinWidgetSupported() ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Prompts Android to pin one of AmiSync's 3 widgets directly to the Home Screen.
+  /// Pass the exact Kotlin provider class name from AmizoneWidgets.kt
+  /// (e.g., 'DailyRoutineWidget', 'TasksWidget', 'WeeklyTableWidget').
+  static Future<bool> pinWidget(String providerClassName) async {
+    final supported = await isPinSupported();
+    if (!supported) return false;
+    await HomeWidget.requestPinWidget(
+      androidName: providerClassName,
+      qualifiedAndroidName: '$_pkg.$providerClassName',
+    );
+    return true;
+  }
+
   static const _shortMonths = [
     'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
     'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',

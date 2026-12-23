@@ -107,7 +107,9 @@ class _TasksTabState extends State<TasksTab> {
             child: const Text(
               'Delete',
               style: TextStyle(
-                  color: Color(0xFFEF4444), fontWeight: FontWeight.w700),
+                color: Color(0xFFEF4444),
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ],
@@ -139,7 +141,9 @@ class _TasksTabState extends State<TasksTab> {
 
         return StatefulBuilder(
           builder: (ctx, setModalState) {
-            final bottomInset = MediaQuery.of(ctx).viewInsets.bottom;
+            final bottomInset =
+                MediaQuery.of(ctx).viewInsets.bottom +
+                    MediaQuery.paddingOf(ctx).bottom;
 
             return ClipRRect(
               borderRadius:
@@ -601,6 +605,7 @@ class _TasksTabState extends State<TasksTab> {
   @override
   Widget build(BuildContext context) {
     final p = GlassPalette.of(context);
+    final navBottom = MediaQuery.viewPaddingOf(context).bottom;
     final filtered = widget.tasks.where((t) {
       switch (_filterIndex) {
         case 0:
@@ -678,7 +683,8 @@ class _TasksTabState extends State<TasksTab> {
               child: filtered.isEmpty
                   ? Center(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(28, 0, 28, 110),
+                  padding:
+                  EdgeInsets.fromLTRB(28, 0, 28, navBottom + 110),
                   child: LiquidGlassSurface(
                     borderRadius: 26,
                     useBlur: false,
@@ -717,7 +723,8 @@ class _TasksTabState extends State<TasksTab> {
               )
                   : ListView.builder(
                 physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(16, 2, 16, 175),
+                padding:
+                EdgeInsets.fromLTRB(16, 2, 16, navBottom + 165),
                 itemCount: filtered.length,
                 itemBuilder: (context, index) {
                   final task = filtered[index];
@@ -812,7 +819,8 @@ class _TasksTabState extends State<TasksTab> {
                                         null &&
                                         !task.isDone)
                                       Icon(
-                                        Icons.notifications_active_rounded,
+                                        Icons
+                                            .notifications_active_rounded,
                                         size: 13,
                                         color: p.accent,
                                       ),
@@ -842,7 +850,8 @@ class _TasksTabState extends State<TasksTab> {
                                     horizontal: 8, vertical: 4),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(10),
-                                  color: dueColor.withValues(alpha: 0.14),
+                                  color:
+                                  dueColor.withValues(alpha: 0.14),
                                   border: Border.all(
                                     color:
                                     dueColor.withValues(alpha: 0.35),
@@ -885,7 +894,7 @@ class _TasksTabState extends State<TasksTab> {
 
         Positioned(
           right: 20,
-          bottom: 130,
+          bottom: navBottom + 104,
           child: GestureDetector(
             onTap: () => _openTaskEditor(),
             child: LiquidGlassSurface(
@@ -897,9 +906,11 @@ class _TasksTabState extends State<TasksTab> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.add_rounded,
-                      size: 20,
-                      color: p.isDark ? p.textPrimary : Colors.white),
+                  Icon(
+                    Icons.add_rounded,
+                    size: 20,
+                    color: p.isDark ? p.textPrimary : Colors.white,
+                  ),
                   const SizedBox(width: 6),
                   Text(
                     'Add Deadline',

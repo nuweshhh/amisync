@@ -2,6 +2,8 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../models/time_slots.dart';
 import '../services/settings_service.dart';
+import '../services/update_service.dart';
+import '../services/widget_service.dart';
 import '../theme/liquid_glass.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -29,6 +31,8 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   int _cacheBytes = 0;
   bool _refreshingWidgets = false;
+  bool _autoUpdate = true;
+  bool _checkingUpdate = false;
 
   static const _bgPresets = <(String, String, List<Color>)>[
     ('midnight', 'Midnight', [Color(0xFF0D47A1), Color(0xFF283593)]),
@@ -42,11 +46,35 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void initState() {
     super.initState();
     _loadCacheSize();
+    _loadUpdatePref();
   }
 
   Future<void> _loadCacheSize() async {
     final bytes = await AppSettings.getOfflineCacheBytes();
     if (mounted) setState(() => _cacheBytes = bytes);
+  }
+
+  Future<void> _loadUpdatePref() async {
+    final enabled = await UpdateService.isAutoCheckEnabled();
+    if (mounted) setState(() => _autoUpdate = enabled);
+  }
+
+  Future<void> _checkForUpdatesManually() async {
+    setState(() => _checkingUpdate = true);
+    final update = await UpdateService.checkForUpdate(manual: true);
+    if (!mounted) return;
+    setState(() => _checkingUpdate = false);
+
+    if (update != null) {
+      await UpdateService.showUpdateDialog(context, update);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('You’re on the latest version'),
+          duration: Duration(seconds: 2),
+        ),
+      );
+    }
   }
 
   String _formatBytes(int bytes) {
@@ -67,6 +95,88 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
       );
     }
+  }
+
+  Future<void> _handlePinWidget(String providerName, String label) async {
+    final ok = await WidgetService.pinWidget(providerName);
+    if (!mounted) return;
+    if (!ok) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Your launcher doesn’t support 1-tap pinning. Long-press your Home Screen → Widgets → AmiSync to add $label.',
+          ),
+        ),
+      );
+    }
+  }
+
+  Widget _widgetPinRow({
+    required GlassPalette palette,
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required String providerName,
+  }) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        color: palette.chipBg,
+        border: Border.all(color: palette.chipBorder),
+      ),
+      child: Row(
+        children: [
+          Icon(icon, size: 19, color: palette.accent),
+          const SizedBox(width: 11),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w600,
+                    color: palette.textPrimary,
+                  ),
+                ),
+                Text(
+                  subtitle,
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    color: palette.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          GestureDetector(
+            onTap: () => _handlePinWidget(providerName, title),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(11),
+                color: palette.accent.withValues(alpha: 0.16),
+                border: Border.all(
+                  color: palette.accent.withValues(alpha: 0.40),
+                ),
+              ),
+              child: Text(
+                'Add',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: palette.accent,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> _confirmAction({
@@ -675,6 +785,38 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
+                            'Add to Home Screen',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: p.textPrimary,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          _widgetPinRow(
+                            palette: p,
+                            icon: Icons.view_agenda_rounded,
+                            title: 'Daily Routine',
+                            subtitle: 'Today’s classes & next period',
+                            providerName: 'DailyRoutineWidgetProvider',
+                          ),
+                          _widgetPinRow(
+                            palette: p,
+                            icon: Icons.checklist_rounded,
+                            title: 'Upcoming Deadlines',
+                            subtitle: 'Offline tasks & reminders',
+                            providerName: 'DeadlinesWidgetProvider',
+                          ),
+                          _widgetPinRow(
+                            palette: p,
+                            icon: Icons.calendar_view_week_rounded,
+                            title: 'Weekly Timetable',
+                            subtitle: 'Full week grid at a glance',
+                            providerName: 'WeeklyRoutineWidgetProvider',
+                          ),
+                          Divider(color: p.chipBorder, height: 22),
+
+                          Text(
                             'Widget Theme',
                             style: TextStyle(
                               fontSize: 14,
@@ -1022,7 +1164,106 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                     ),
 
-                    // 6. ABOUT & PRIVACY PLEDGE
+                    // 6. APP UPDATES
+                    _SectionHeader(title: 'App Updates', palette: p),
+                    LiquidGlassSurface(
+                      borderRadius: 24,
+                      useBlur: false,
+                      rimOpacity: 0.22,
+                      padding: const EdgeInsets.all(16),
+                      margin: const EdgeInsets.only(bottom: 18),
+                      child: Column(
+                        children: [
+                          Row(
+                            children: [
+                              Icon(Icons.system_update_rounded,
+                                  size: 20, color: p.accent),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Auto-check for Updates',
+                                      style: TextStyle(
+                                        fontSize: 14.5,
+                                        fontWeight: FontWeight.w600,
+                                        color: p.textPrimary,
+                                      ),
+                                    ),
+                                    Text(
+                                      'Notify on launch when a new GitHub release drops',
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: p.textSecondary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Switch.adaptive(
+                                value: _autoUpdate,
+                                activeTrackColor: p.accent,
+                                onChanged: (v) async {
+                                  setState(() => _autoUpdate = v);
+                                  await UpdateService.setAutoCheck(v);
+                                },
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          SizedBox(
+                            width: double.infinity,
+                            child: GestureDetector(
+                              onTap: _checkingUpdate
+                                  ? null
+                                  : _checkForUpdatesManually,
+                              child: Container(
+                                padding:
+                                const EdgeInsets.symmetric(vertical: 11),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(14),
+                                  color: p.accent.withValues(alpha: 0.14),
+                                  border: Border.all(
+                                    color: p.accent.withValues(alpha: 0.35),
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    if (_checkingUpdate)
+                                      SizedBox(
+                                        width: 15,
+                                        height: 15,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          color: p.accent,
+                                        ),
+                                      )
+                                    else
+                                      Icon(Icons.download_rounded,
+                                          size: 17, color: p.accent),
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      _checkingUpdate
+                                          ? 'Checking GitHub Releases...'
+                                          : 'Check for Updates',
+                                      style: TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                        color: p.accent,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    // 7. ABOUT & PRIVACY PLEDGE
                     _SectionHeader(title: 'About & Privacy Pledge', palette: p),
                     LiquidGlassSurface(
                       borderRadius: 24,
@@ -1038,7 +1279,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   size: 20, color: p.accent),
                               const SizedBox(width: 10),
                               Text(
-                                'AmiSync · v1.0.0',
+                                'AmiSync · v1.1.0',
                                 style: TextStyle(
                                   fontSize: 14.5,
                                   fontWeight: FontWeight.w700,

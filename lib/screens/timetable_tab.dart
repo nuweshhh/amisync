@@ -82,20 +82,45 @@ class _TimetableTabState extends State<TimetableTab> {
     return parts.length >= 3 ? parts[2] : '';
   }
 
-  Color _parseAttendanceColor(String? hex, GlassPalette p) {
-    if (hex == null || !hex.startsWith('#') || hex.length != 7) {
+  Color _parseAttendanceColor(String? raw, GlassPalette p) {
+    final val = (raw ?? '').trim().toLowerCase();
+    if (val.isEmpty) return p.accent;
+
+    // Handle CSS named colors Amizone sometimes sends
+    if (val == 'red' || val == 'crimson' || val == 'darkred') {
+      return const Color(0xFFEF4444);
+    }
+    if (val == 'green' || val == 'limegreen' || val == 'darkgreen') {
+      return const Color(0xFF4FCC4F);
+    }
+    if (val == 'blue' || val == 'steelblue') {
       return p.accent;
     }
-    return Color(int.parse('0xFF${hex.substring(1)}'));
+
+    // Handle #RGB (4-char) and #RRGGBB (7-char) hex
+    if (val.startsWith('#')) {
+      var hex = val.substring(1);
+      if (hex.length == 3) {
+        hex = hex.split('').map((c) => '$c$c').join();
+      }
+      if (hex.length == 6) {
+        final parsed = int.tryParse('0xFF$hex');
+        if (parsed != null) return Color(parsed);
+      }
+    }
+
+    return p.accent;
   }
 
-  String _attendanceTooltip(String? hex) {
-    final upper = (hex ?? '').toUpperCase();
-    if (upper == '#4FCC4F') return 'Present';
-    if (upper == '#3A87AD') return 'Scheduled';
-    if (upper.startsWith('#F') ||
-        upper.startsWith('#E') ||
-        upper.startsWith('#D')) {
+  String _attendanceTooltip(String? raw) {
+    final val = (raw ?? '').trim().toUpperCase();
+    if (val == '#4FCC4F' || val == 'GREEN') return 'Present';
+    if (val == '#3A87AD' || val == 'BLUE' || val.isEmpty) return 'Scheduled';
+    if (val == 'RED' ||
+        val == '#F00' ||
+        val.startsWith('#F') ||
+        val.startsWith('#E') ||
+        val.startsWith('#D')) {
       return 'Absent';
     }
     return 'Marked';

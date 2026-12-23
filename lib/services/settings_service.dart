@@ -23,6 +23,8 @@ class AppSettings {
   // Widget theme: 'follow', 'dark', or 'transparent'
   static final ValueNotifier<String> widgetTheme = ValueNotifier('follow');
 
+
+
   // Always include Saturday column/row in Weekly Table widget
   static final ValueNotifier<bool> includeSaturday = ValueNotifier(false);
 

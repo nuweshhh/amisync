@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../models/course_item.dart';
 import '../models/exam_result.dart';
 import '../models/task_item.dart';
@@ -6,6 +7,7 @@ import '../services/amizone_service.dart';
 import '../services/notification_service.dart';
 import '../services/settings_service.dart';
 import '../services/storage_service.dart';
+import '../services/update_service.dart';
 import '../services/widget_service.dart';
 import '../theme/liquid_glass.dart';
 import 'courses_tab.dart';
@@ -37,6 +39,7 @@ class _HomeShellState extends State<HomeShell> {
   DateTime? _lastSync;
   bool _isSyncing = false;
   bool _sessionExpired = false;
+  bool _showWidgetTip = false;
 
   late DateTime _weekStart;
 
@@ -48,7 +51,31 @@ class _HomeShellState extends State<HomeShell> {
     final now = DateTime.now();
     _weekStart = DateTime(now.year, now.month, now.day)
         .subtract(Duration(days: now.weekday - 1));
+    _loadWidgetTipState();
     _loadOfflineThenSync();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final update = await UpdateService.checkForUpdate();
+      if (update != null && mounted) {
+        UpdateService.showUpdateDialog(context, update);
+      }
+    });
+  }
+
+  Future<void> _loadWidgetTipState() async {
+    final prefs = await SharedPreferences.getInstance();
+    final dismissed = prefs.getBool('widget_tip_dismissed') ?? false;
+    if (!dismissed && mounted) {
+      setState(() => _showWidgetTip = true);
+    }
+  }
+
+  Future<void> _dismissWidgetTip() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('widget_tip_dismissed', true);
+    if (mounted) {
+      setState(() => _showWidgetTip = false);
+    }
   }
 
   Future<void> _loadOfflineThenSync() async {
@@ -445,6 +472,101 @@ class _HomeShellState extends State<HomeShell> {
                                         ? const Color(0xFFFFE0B2)
                                         : const Color(0xFF92400E),
                                   ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                        : const SizedBox.shrink(),
+                  ),
+
+                  // One-time dismissible Home Screen Widget discovery banner (Schedule tab only)
+                  AnimatedSize(
+                    duration: const Duration(milliseconds: 260),
+                    curve: Curves.easeOutCubic,
+                    child: (_tabIndex == 0 && _showWidgetTip && !_sessionExpired)
+                        ? Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                      child: LiquidGlassSurface(
+                        borderRadius: 18,
+                        blur: 18,
+                        tint: p.isDark
+                            ? const Color(0x1E7CC0FF)
+                            : const Color(0xCCEAF3FF),
+                        rimOpacity: 0.30,
+                        padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.widgets_rounded,
+                              size: 18,
+                              color: p.accent,
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment:
+                                CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Home Screen Widgets available',
+                                    style: TextStyle(
+                                      fontSize: 12.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: p.textPrimary,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 1),
+                                  Text(
+                                    'Pin Daily Routine, Deadlines & Weekly Table from Settings.',
+                                    style: TextStyle(
+                                      fontSize: 11.5,
+                                      color: p.textSecondary,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            GestureDetector(
+                              onTap: () async {
+                                await _dismissWidgetTip();
+                                if (mounted) _openSettings();
+                              },
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 11, vertical: 6),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(11),
+                                  color: p.accent.withValues(alpha: 0.18),
+                                  border: Border.all(
+                                    color:
+                                    p.accent.withValues(alpha: 0.45),
+                                    width: 0.8,
+                                  ),
+                                ),
+                                child: Text(
+                                  'Add',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                    color: p.accent,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            GestureDetector(
+                              onTap: _dismissWidgetTip,
+                              behavior: HitTestBehavior.opaque,
+                              child: Padding(
+                                padding: const EdgeInsets.all(6),
+                                child: Icon(
+                                  Icons.close_rounded,
+                                  size: 16,
+                                  color: p.textSecondary,
                                 ),
                               ),
                             ),
