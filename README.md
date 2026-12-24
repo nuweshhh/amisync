@@ -4,13 +4,16 @@
   <h1>AmiSync</h1>
   <p><strong>A fast, offline-first Liquid Glass client for Amity University's Amizone portal.</strong></p>
 
-  <p>
-    <a href="https://github.com/nuweshhh/amisync/releases/latest">
-      <img src="https://img.shields.io/github/v/release/nuweshhh/amisync?style=for-the-badge&color=7CC0FF&label=Download%20APK" alt="Download APK" />
-    </a>
-    <img src="https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" />
-    <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
-  </p>
+  <p align="center">
+  <a href="https://github.com/nuweshhh/amisync/releases/latest">
+    <img src="https://img.shields.io/badge/Download_APK-v1.1.0-7DB7FF?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" />
+  </a>
+  <a href="https://github.com/nuweshhh/amisync/releases/download/v1.1.0/AmiSync-ios-unsigned-v1.1.0.ipa">
+    <img src="https://img.shields.io/badge/Download_IPA-v1.1.0-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download IPA" />
+  </a>
+  <img src="https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter 3.x" />
+  <img src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS-3DDC84?style=for-the-badge" alt="Platform Android | iOS" />
+</p>
 </div>
 
 ---
