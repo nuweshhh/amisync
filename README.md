@@ -60,12 +60,12 @@ AmiSync for iOS is distributed as an unsigned `.ipa` file (`AmiSync-ios-unsigned
 > Home Screen Widgets and the in-app updater are currently **Android-only**. Core features (Routine, Courses, Attendance, Tasks, and Exam Results) work on iOS.
 
 #### Option 1: Sideloadly (Easiest — Windows / Mac)
-1. Download **`AmiSync-ios-unsigned.ipa`** from the latest release.
+1. Download **`AmiSync-ios-unsigned-v1.1.0.ipa`** from the latest release.
 2. Install [Sideloadly](https://sideloadly.io/) on your PC or Mac and connect your iPhone via USB.
-3. Drag `AmiSync-ios-unsigned.ipa` into Sideloadly, enter your Apple ID, and click **Start**.
+3. Drag `AmiSync-ios-unsigned-v1.1.0.ipa` into Sideloadly, enter your Apple ID, and click **Start**.
 
 #### Option 2: AltStore / SideStore (Wireless)
-1. Download **`AmiSync-ios-unsigned.ipa`** on your iPhone.
+1. Download **`AmiSync-ios-unsigned-v1.1.0.ipa`** on your iPhone.
 2. Open **AltStore** or **SideStore** → **My Apps** → tap **`+`** → select the `.ipa` file.
 
 <details>
