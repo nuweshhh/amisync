@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:home_widget/home_widget.dart';
 import '../models/task_item.dart';
@@ -50,7 +51,9 @@ class WidgetService {
       AppSettings.widgetTheme.value == 'transparent';
 
   /// Updates Daily Routine (wide 4x2) & Weekly Table (aligned 4x3) widgets.
+
   static Future<void> updateTimetableWidgets(List<dynamic> events) async {
+    if (!Platform.isAndroid) return;
     final dark = _useDarkWidget;
     final transparent = _useTransparentWidget;
 
@@ -97,6 +100,7 @@ class WidgetService {
 
   /// Updates Upcoming Deadlines (wide 4x2) widget.
   static Future<void> updateDeadlinesWidget(List<TaskItem> tasks) async {
+    if (!Platform.isAndroid) return;
     final dark = _useDarkWidget;
     final transparent = _useTransparentWidget;
 

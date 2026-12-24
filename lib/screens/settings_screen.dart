@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../models/time_slots.dart';
@@ -5,6 +6,7 @@ import '../services/settings_service.dart';
 import '../services/update_service.dart';
 import '../services/widget_service.dart';
 import '../theme/liquid_glass.dart';
+
 
 class SettingsScreen extends StatefulWidget {
   final bool sessionExpired;
@@ -774,6 +776,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
 
                     // 3. HOME SCREEN WIDGETS
+                  if (Platform.isAndroid) ...[
                     _SectionHeader(title: 'Home Screen Widgets', palette: p),
                     LiquidGlassSurface(
                       borderRadius: 24,
@@ -974,6 +977,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         ],
                       ),
                     ),
+                  ],
 
                     // 4. SESSION & ACCOUNT
                     _SectionHeader(title: 'Amizone Session', palette: p),
@@ -1165,6 +1169,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
 
                     // 6. APP UPDATES
+                  if (Platform.isAndroid) ...[
                     _SectionHeader(title: 'App Updates', palette: p),
                     LiquidGlassSurface(
                       borderRadius: 24,
@@ -1262,6 +1267,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         ],
                       ),
                     ),
+                  ],
 
                     // 7. ABOUT & PRIVACY PLEDGE
                     _SectionHeader(title: 'About & Privacy Pledge', palette: p),

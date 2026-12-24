@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/course_item.dart';
@@ -16,6 +17,7 @@ import 'security_login_screen.dart';
 import 'settings_screen.dart';
 import 'tasks_tab.dart';
 import 'timetable_tab.dart';
+
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -51,15 +53,22 @@ class _HomeShellState extends State<HomeShell> {
     final now = DateTime.now();
     _weekStart = DateTime(now.year, now.month, now.day)
         .subtract(Duration(days: now.weekday - 1));
-    _loadWidgetTipState();
+
+    if (Platform.isAndroid) {
+      _loadWidgetTipState();
+    }
+
     _loadOfflineThenSync();
 
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final update = await UpdateService.checkForUpdate();
-      if (update != null && mounted) {
-        UpdateService.showUpdateDialog(context, update);
-      }
-    });
+    // Only check GitHub APK releases on Android
+    if (Platform.isAndroid) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        final update = await UpdateService.checkForUpdate();
+        if (update != null && mounted) {
+          UpdateService.showUpdateDialog(context, update);
+        }
+      });
+    }
   }
 
   Future<void> _loadWidgetTipState() async {
