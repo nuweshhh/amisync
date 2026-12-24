@@ -52,11 +52,30 @@
 
 ---
 
-## Installation
+### iOS Installation (Sideload)
 
-1. Go to the [**Latest Release**](https://github.com/nuweshhh/amisync/releases/latest) page.
-2. Download **`AmiSync-v1.0.0-arm64.apk`**.
-3. Open the downloaded file on your Android device (allow *"Install from unknown sources"* if prompted).
+AmiSync for iOS is distributed as an unsigned `.ipa` file (`AmiSync-ios-unsigned.ipa`) via [GitHub Releases](https://github.com/nuweshhh/amisync/releases/latest).
+
+> [!NOTE]
+> Home Screen Widgets and the in-app updater are currently **Android-only**. Core features (Routine, Courses, Attendance, Tasks, and Exam Results) work on iOS.
+
+#### Option 1: Sideloadly (Easiest — Windows / Mac)
+1. Download **`AmiSync-ios-unsigned.ipa`** from the latest release.
+2. Install [Sideloadly](https://sideloadly.io/) on your PC or Mac and connect your iPhone via USB.
+3. Drag `AmiSync-ios-unsigned.ipa` into Sideloadly, enter your Apple ID, and click **Start**.
+
+#### Option 2: AltStore / SideStore (Wireless)
+1. Download **`AmiSync-ios-unsigned.ipa`** on your iPhone.
+2. Open **AltStore** or **SideStore** → **My Apps** → tap **`+`** → select the `.ipa` file.
+
+<details>
+<summary><b>First-Time iOS Setup (Required After Installing)</b></summary>
+
+1. **Trust the App:** Go to **Settings → General → VPN & Device Management**, tap your Apple ID, and select **Trust**.
+2. **Enable Developer Mode (iOS 16+):** Go to **Settings → Privacy & Security → Developer Mode**, toggle it **On**, and restart your iPhone.
+3. **7-Day Refresh:** Apps sideloaded with a free Apple ID expire every 7 days. Re-sign via Sideloadly (or let AltStore/SideStore auto-refresh) to keep using AmiSync—your offline data and tasks stay intact.
+
+</details>
 
 ---
 
